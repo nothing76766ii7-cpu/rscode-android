@@ -73,6 +73,8 @@ final class Workbench {
     actions.put("File: close", h::closeTab);
     actions.put("Compare: changes since save", h::changes);
     actions.put("Go to line", this::goTo);
+    actions.put("Help: shortcuts", ()->dev.rscode.mobile.Shortcuts.show(host));
+    actions.put("View: problems panel", h.problems::show);
     actions.put("Help: device checks", h.checks::show);
     actions.put(
         "View: toggle activity bar",

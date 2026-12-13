@@ -30,6 +30,8 @@ public final class Main extends Activity {
   Session session = new Session();
   CodeView code;
   Workbench workbench;
+  Problems problems;
+  Settings settings;
   DeviceChecks checks;
   Uri pendingOpen;
   boolean pendingCreate;
@@ -104,6 +106,7 @@ public final class Main extends Activity {
     action(tools, "Save", this::save);
     action(tools, "Find", this::find);
     action(tools, "Checks", checks::show);
+    action(tools, "Problems", problems::show);
     action(tools, "Changes", this::changes);
     action(tools, "Save as", () -> pick(true));
     action(tools, "Close", this::closeTab);
@@ -169,6 +172,7 @@ public final class Main extends Activity {
                 code.setEnabled(true);
                 showTab();
                 if (bad) note("Could not restore previous drafts");
+                problems.clearAll();
                 checks.restored(bad);
                 if (pendingOpen != null) {
                   Uri u = pendingOpen;
@@ -183,6 +187,7 @@ public final class Main extends Activity {
       () -> {
         code.highlight();
         persist();
+        problems.clear(session.active().name);
         workbench.refresh();
       };
 
@@ -556,6 +561,7 @@ public final class Main extends Activity {
           code.document(n);
           code.highlight();
           t.base = new Document(value, t.base.bom, t.base.eol);
+          problems.clear(t.name);
           renderTabs();
           persist();
           note("Saved " + n);
@@ -627,6 +633,7 @@ public final class Main extends Activity {
 
   void changes() {
     capture();
+    capture();
     Tab t = session.active();
     task(
         () -> analysis(3, t.base.text, t.value),
@@ -639,6 +646,7 @@ public final class Main extends Activity {
             msg.append("@@ line ").append(ranges[i + 2]).append(" @@\n");
             for (int k = 0; k < 2; k++) {
               String[] source = k == 0 ? old : next;
+              if(k==1)problems.add(t.name, i-1, 0, source[i-1], "Change");
               for (int j = ranges[i + 2 * k];
                   j < ranges[i + 2 * k + 1] && msg.length() < 20000;
                   j++) msg.append(k == 0 ? "− " : "+ ").append(source[j - 1]).append('\n');
