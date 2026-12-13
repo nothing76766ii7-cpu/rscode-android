@@ -10,7 +10,7 @@ work=$(mktemp -d "$out/compile.XXXXXX")
 mkdir -p "$work/classes" "$work/dex"
 python3 tools/dependencies.py "$DEPS"
 "$BT/aapt2" compile --dir res -o "$work/resources.zip"
-"$BT/aapt2" link -I "$ANDROID_JAR" --manifest AndroidManifest.xml --rename-manifest-package dev.rscode.mobile.test --java "$work/gen" -o "$work/unsigned.apk" "$work/resources.zip"
+"$BT/aapt2" link -I "${RESOURCE_JAR:-$ANDROID_JAR}" --manifest AndroidManifest.xml --rename-manifest-package dev.rscode.mobile.test --java "$work/gen" -o "$work/unsigned.apk" "$work/resources.zip"
 javac --release 11 -encoding UTF-8 -cp "$ANDROID_JAR:$DEPS/*" -d "$work/classes" app/*.java $(find "$work/gen" -name '*.java')
 jar cf "$work/classes.jar" -C "$work/classes" .
 "$BT/d8" --release --min-api 29 --lib "$ANDROID_JAR" --output "$work/dex" "$work/classes.jar" "$DEPS"/*.jar
