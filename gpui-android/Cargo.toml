@@ -1,0 +1,16 @@
+[workspace]
+exclude = ["renderer"]
+
+[package]
+name = "rscode-android-window"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+raw-window-handle = "0.6.2"
+jni = "0.21.1"
+
+[profile.dev]
+debug = 0

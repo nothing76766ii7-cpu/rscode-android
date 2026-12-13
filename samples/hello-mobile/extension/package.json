@@ -1,0 +1,6 @@
+{
+  "name":"hello-mobile", "publisher":"local", "version":"0.1.0",
+  "engines":{"vscode":"^1.90.0"}, "main":"./main.js",
+  "activationEvents":["onCommand:local.hello"],
+  "contributes":{"commands":[{"command":"local.hello","title":"Say hello"}]}
+}

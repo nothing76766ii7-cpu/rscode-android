@@ -1,0 +1,40 @@
+[package]
+name = "rscode_mobile"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+diff = { path = "diff" }
+textmate = {path = "textmate"}
+jni = "0.21.1"
+libc = "0.2"
+wgpu = {version = "24.0.5",default-features = false,features=["wgsl"]}
+pollster = "0.4"
+rscode-android-window = {path="gpui-android"}
+onig = { path = "vendor/onig", default-features = false }
+[profile.release]
+strip = true
+lto = "thin"
+[workspace]
+members = ["diff", "textmate"]
+exclude = ["vendor/onig", "gpui-android"]
+[workspace.package]
+edition = "2024"
+license = "Apache-2.0"
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+[workspace.dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true
+
+[profile.dev]
+debug = 0
+
+[profile.testapk]
+inherits = "dev"
+strip = "symbols"
+opt-level = 1

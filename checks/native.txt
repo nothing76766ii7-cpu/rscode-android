@@ -1,0 +1,13 @@
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.15s
+test result: ok. 82 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 4.13s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+GPU AdapterInfo { name: "Adreno (TM) 610", vendor: 20803, device: 100728833, device_type: IntegratedGpu, driver: "Qualcomm Technologies Inc. Adreno Vulkan Driver", driver_info: "Driver Build: 3d24e2bbef, I3c0bc64a9d, 1636541542\nDate: 11/10/21\nCompiler Version: EV031.32.02.16\nDriver Branch: \n", backend: Vulkan }
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 0.23s
+BENCH search 999 hits after 100k emoji: median 22680 us, max 22873 us
+BENCH minimap 96x1300 of 23k lines: median 40718 us, max 41779 us
+BENCH TextMate window 16000 bytes: median 22337 us, max 22688 us
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 83 filtered out; finished in 1.04s
+ARM64 JNI exports checked: Java_dev_rscode_mobile_Main_analyze, Java_dev_rscode_mobile_Overview_attach, Java_dev_rscode_mobile_Overview_drawMap, Java_dev_rscode_mobile_Terminal_runShell, Java_dev_rscode_mobile_Workbench_zoom

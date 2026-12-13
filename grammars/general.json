@@ -1,0 +1,59 @@
+{
+  "scopeName": "source.general",
+  "patterns": [
+    {
+      "name": "comment.line",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "string.quoted",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted",
+      "begin": "`",
+      "end": "`",
+      "patterns": [
+        {
+          "name": "constant.character.escape",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric",
+      "match": "\\b(?:0x[0-9a-fA-F]+|[0-9]+(?:\\.[0-9]+)?)\\b"
+    },
+    {
+      "name": "keyword.control",
+      "match": "\\b(?:fn|let|mut|impl|pub|use|struct|enum|async|await|class|import|package|private|public|static|final|void|int|float|boolean|String|const|function|def|from|if|else|for|while|in|return|match|true|false|null|None|try|catch|new|var|val|fun|break|case|switch|yield|throw|raise|except|continue|with|as|export|interface|trait|type|async|extends|do|done|then|fi)\\b"
+    },
+    {
+      "name": "entity.name.function",
+      "match": "\\b[A-Za-z_$][\\w$]*(?=\\s*\\()"
+    }
+  ]
+}

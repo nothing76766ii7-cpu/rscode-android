@@ -1,0 +1,10 @@
+Android API 35 bootclasspath compile passed
+LSP: completion range, prefix, cross-line and command rejection passed
+Document: 5 round trips, 4 rejection cases passed
+Extensions: JSONC, theme, snippets, storage, traversal and size limits passed
+Git: init, selection, paths, file I/O, status, staging, commits, history passed
+Languages: UTF-16 and framing passed
+Projects: atomic replacement and path isolation passed
+Session: large Unicode draft, tab close, corruption checks passed
+Terminal: UTF-8 chunks, ANSI, cursor editing, tab isolation, scrollback and exit passed
+Workspace: names, literal search, limits, invalid files and cancellation passed
