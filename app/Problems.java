@@ -16,7 +16,7 @@ final class Problems {
     LinearLayout root=new LinearLayout(host);root.setOrientation(LinearLayout.VERTICAL);
     TextView title=new TextView(host);title.setText("Problems ("+items.size()+")");title.setTextSize(16);title.setPadding(24,16,24,16);title.setTextColor(0xffcbd7e5);root.addView(title);
     list=new ListView(host);list.setDivider(null);root.addView(list,-1,-1);
-    ArrayAdapter<Problems.Diagnostic> adapter=new ArrayAdapter<Problems.Diagnostic>((Activity)host,host,android.R.layout.simple_list_item_2,android.R.id.text1,items){public android.view.View getView(int pos,android.view.View v,android.view.ViewGroup g){android.view.View r=super.getView(pos,v,g);android.widget.TextView t1=r.findViewById(android.R.id.text1);android.widget.TextView t2=r.findViewById(android.R.id.text2);Diagnostic d=getItem(pos);t1.setText(d.message);t2.setText((d.line+1)+":"+(d.col+1)+"  "+d.severity);t1.setTextColor(0xffcbd7e5);t2.setTextColor(d.severity.equals("Error")?0xfff14c4c:0xffccaa77);return r;}};
+    ArrayAdapter<Problems.Diagnostic> adapter=new ArrayAdapter<>(host,android.R.layout.simple_list_item_2,android.R.id.text1,items){
     list.setAdapter(adapter);
     list.setOnItemClickListener((v,p,pos,id)->{Diagnostic d=items.get(pos);host.code.requestFocus();host.code.setSelection(host.code.getLayout().getLineStart(d.line)+d.col);panel.dismiss();});
     panel=new AlertDialog.Builder(host).setView(root).setNegativeButton("Close",(d,w)->{}).create();
